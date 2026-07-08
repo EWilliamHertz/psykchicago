@@ -101,7 +101,11 @@ app.post('/api/roster', requireAuth, async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Secure DB Server running on port ${PORT}`);
-});
+if (process.env.NODE_ENV !== 'production') {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`Secure DB Server running on port ${PORT}`);
+  });
+}
+
+export default app;
